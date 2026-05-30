@@ -2,15 +2,27 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#5b9fd4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="破冰" />
+    <meta name="description" content="久未联系、矛盾重修，手机一键生成可复制破冰话术" />
     <title>好友破冰 Agent</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
   </head>
   <body>
     <div class="wrap">
       <header>
         <h1>好友破冰 Agent</h1>
-        <p>久未联系 · 矛盾重修 · 一键生成可复制话术（本地运行，无需联网）</p>
+        <p>久未联系 · 矛盾重修 · 手机点开即用，话术一键复制</p>
+        <button type="button" class="btn-share" id="btn-share" hidden>分享给朋友</button>
       </header>
 
       <div class="tabs">
@@ -100,7 +112,7 @@
         </form>
       </section>
 
-      <section id="panel-chat" class="panel">
+      <section id="panel-chat" class="panel chat-panel-wrap">
         <div id="chat-log" class="chat-log"></div>
         <div class="chat-input">
           <input id="chat-input" type="text" placeholder="按提示回复数字或文字…" />
@@ -110,10 +122,9 @@
 
       <div id="result" class="result"></div>
 
-      <aside class="cursor-hint">
-        <strong>在 Cursor 里用 AI 版（更灵活）</strong><br />
-        用 Cursor 打开文件夹：<code>~/friend-icebreaker-agent</code>，新建
-        Agent 对话即可。Agent 会自动加载项目规则，可粘贴对方回复、描述具体矛盾，生成更贴你的话术。
+      <aside class="mobile-tip">
+        <strong>添加到主屏幕</strong>：Safari / 微信内置浏览器中，用「分享 → 添加到主屏幕」，下次像 App 一样打开。
+        <span class="desktop-only">电脑版也可用浏览器访问同一链接。</span>
       </aside>
     </div>
 

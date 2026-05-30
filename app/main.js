@@ -152,12 +152,34 @@ function finishChat() {
   }
   a.channel = 'wechat';
   const data = generate(a);
-  addBubble('已根据你的情况生成话术，请切换到「表单模式」查看完整结果，或看下方摘要：', 'agent');
+  addBubble('话术已生成 👇 往下滑可看完整版，点「复制」就能发到微信。', 'agent');
   addBubble(`【主选】\n${data.main}`, 'agent');
   addBubble(`【若对方冷淡】${data.follow.cold}`, 'agent');
   renderResult(data);
-  document.getElementById('tab-form').click();
-  resultEl.scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => resultEl.scrollIntoView({ behavior: 'smooth' }), 200);
+}
+
+// 分享给朋友（手机 Web Share API）
+const btnShare = document.getElementById('btn-share');
+const sharePayload = {
+  title: '好友破冰 Agent',
+  text: '久未联系不知道怎么开口？这个网页帮你生成破冰话术，点开就能用',
+  url: typeof location !== 'undefined' ? location.href.split('#')[0] : '',
+};
+
+if (navigator.share) {
+  btnShare.hidden = false;
+  btnShare.addEventListener('click', async () => {
+    try {
+      await navigator.share(sharePayload);
+    } catch (e) {
+      if (e.name !== 'AbortError') copyText(sharePayload.url, btnShare);
+    }
+  });
+} else if (sharePayload.url.startsWith('http')) {
+  btnShare.hidden = false;
+  btnShare.textContent = '复制链接发给朋友';
+  btnShare.addEventListener('click', () => copyText(sharePayload.url, btnShare));
 }
 
 function handleChatReply(text) {
