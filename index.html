@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="theme-color" content="#5b9fd4" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="破冰" />
+    <meta name="description" content="久未联系、矛盾重修，手机一键生成可复制破冰话术" />
+    <title>好友破冰 Agent</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>好友破冰 Agent</h1>
+        <p>久未联系 · 矛盾重修 · 手机点开即用，话术一键复制</p>
+        <button type="button" class="btn-share" id="btn-share" hidden>分享给朋友</button>
+      </header>
+
+      <div class="tabs">
+        <button type="button" class="active" data-panel="panel-form" id="tab-form">表单模式</button>
+        <button type="button" data-panel="panel-chat" id="tab-chat">对话模式</button>
+      </div>
+
+      <section id="panel-form" class="panel active">
+        <form id="wizard-form">
+          <div class="row">
+            <div>
+              <label for="relation">关系</label>
+              <select id="relation" name="relation" required>
+                <option value="best">最好的朋友</option>
+                <option value="close">比较熟的朋友</option>
+                <option value="normal">普通朋友/同学</option>
+                <option value="colleague">前同事</option>
+                <option value="other">其他</option>
+              </select>
+            </div>
+            <div>
+              <label for="gap">多久没联系</label>
+              <select id="gap" name="gap" required>
+                <option value="months3">几个月</option>
+                <option value="months6" selected>半年左右</option>
+                <option value="year1">一年以上</option>
+                <option value="years3">三年以上</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="hadConflict">是否闹过矛盾</label>
+              <select id="hadConflict" name="hadConflict" required>
+                <option value="no">没有</option>
+                <option value="yes">有（吵架/冷战/闹掰）</option>
+              </select>
+            </div>
+            <div>
+              <label for="motive">联系目的</label>
+              <select id="motive" name="motive" required>
+                <option value="miss">想念、叙旧</option>
+                <option value="repair">修复关系</option>
+                <option value="saw">看到动态想聊</option>
+                <option value="meet">约见面</option>
+                <option value="ask">有事请教</option>
+                <option value="holiday">节日问候</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="channel">发送渠道</label>
+              <select id="channel" name="channel">
+                <option value="wechat">微信</option>
+                <option value="sms">短信</option>
+                <option value="email">邮件</option>
+              </select>
+            </div>
+            <div>
+              <label for="name">称呼（选填）</label>
+              <input id="name" name="name" placeholder="如：小明" />
+            </div>
+          </div>
+
+          <label for="memory">共同回忆 / 挂钩点（选填）</label>
+          <textarea
+            id="memory"
+            name="memory"
+            placeholder="如：高中总在后排聊天、一起做过 XX 项目"
+          ></textarea>
+
+          <div class="row">
+            <div>
+              <label for="city">城市（选填，约见面时用）</label>
+              <input id="city" name="city" placeholder="如：北京" />
+            </div>
+            <div>
+              <label for="hook">动态挂钩（选填）</label>
+              <input id="hook" name="hook" placeholder="如：你朋友圈晒娃" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">生成破冰话术</button>
+        </form>
+      </section>
+
+      <section id="panel-chat" class="panel chat-panel-wrap">
+        <div id="chat-log" class="chat-log"></div>
+        <div class="chat-input">
+          <input id="chat-input" type="text" placeholder="按提示回复数字或文字…" />
+          <button type="button" id="chat-send">发送</button>
+        </div>
+      </section>
+
+      <div id="result" class="result"></div>
+
+      <aside class="mobile-tip">
+        <strong>添加到主屏幕</strong>：Safari / 微信内置浏览器中，用「分享 → 添加到主屏幕」，下次像 App 一样打开。
+        <span class="desktop-only">电脑版也可用浏览器访问同一链接。</span>
+      </aside>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

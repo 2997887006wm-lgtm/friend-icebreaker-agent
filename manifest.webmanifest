@@ -1,0 +1,20 @@
+{
+  "name": "好友破冰 Agent",
+  "short_name": "破冰",
+  "description": "久未联系、矛盾重修，一键生成可复制话术",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1419",
+  "theme_color": "#5b9fd4",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
